@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "open-bot-avatar": "0.5.2" },
+  "devDependencies": { "esbuild": "0.28.2" }
+}

@@ -3,218 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>SmallWorks: say it, get a widget</title>
-<meta name="description" content="SmallWorks is an iPhone app that makes the widgets you describe. Type what you want in plain words. It's built on your iPhone and goes on your Home Screen or Lock Screen.">
-<meta property="og:title" content="SmallWorks: say it, get a widget">
+<title>SmallWorks — Widgets for iPhone</title>
+<meta name="description" content="Choose a bot, describe what you want to track and build a widget for your iPhone Home or Lock Screen.">
+<meta property="og:title" content="SmallWorks — Widgets for iPhone">
 <meta property="og:description" content="Describe a widget in plain words. SmallWorks builds it on your iPhone.">
 <meta property="og:image" content="assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#f6f5f3">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/icon-64.png">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="assets/hero/hero.css">
+<link rel="stylesheet" href="styles.css?v=still-1">
+<link rel="preload" as="script" href="assets/bots.js">
+<noscript><style>#examples, #traveller, .hero canvas { display:none }</style></noscript>
 </head>
 <body>
-
-<header class="nav">
-  <div class="nav-pill">
-    <a class="brand" href="./"><img src="assets/icon-64.png" alt="" width="30" height="30">SmallWorks</a>
-    <nav aria-label="Site">
-      <a class="nav-wide" href="#how">How it works</a>
-      <a class="nav-wide" href="#privacy">Privacy</a>
-      <a class="nav-wide" href="#open">Open the app</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="btn btn-small" href="#open">Get app</a>
-  </div>
+<div id="opening" aria-hidden="true" hidden>
+  <div class="signature">SmallWorks<div class="loading"><i></i><i></i><i></i></div></div>
+</div>
+<script>
+if (!location.hash && !scrollY && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.documentElement.classList.add('opening')
+  document.querySelector('#opening').hidden=false
+  setTimeout(()=>document.documentElement.classList.remove('opening'),3500)
+}
+</script>
+<header>
+  <a href="./"><strong>SmallWorks</strong></a>
+  <nav aria-label="Main">
+    <a href="#examples">Bots &amp; widgets</a>
+    <a href="#how">How it works</a>
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+  </nav>
+  <a class="pill" href="tinyfactory://master">Open app ↗</a>
 </header>
-
-<main>
-  <section class="hero wrap">
-    <div class="hero-copy">
-      <img class="app-icon" src="assets/icon-180.png" alt="" width="64" height="64">
-      <p class="eyebrow">For iPhone &amp; iPad · iOS 26</p>
-      <h1>Say it.<br>Get a widget.</h1>
-      <p class="lede">Describe the widget you want in plain words. SmallWorks builds it on your iPhone, and nothing leaves the device.</p>
-      <div class="ctas">
-        <a class="btn btn-primary" href="#open">Get SmallWorks<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-        <a class="btn btn-secondary" href="mailto:ganeshshenoys@gmail.com">Email Ganesh</a>
-      </div>
-      <p class="fine">Coming soon to the App Store · Free · No account</p>
-    </div>
-    <figure class="hero-demo">
-      <div id="hero-stage" role="img" aria-label="SmallWorks on an iPhone: the sentence “days until my trip to Lisbon” is typed into the Make sheet, the app checks it, and a Lisbon countdown widget lands on the Widgets screen."></div>
-      <figcaption class="fine">The app, as it works. Every widget here began as one sentence.</figcaption>
-    </figure>
-  </section>
-
-  <section class="section" aria-labelledby="sentences-title">
-    <div class="wrap">
-      <p class="eyebrow">Made from one sentence</p>
-      <h2 id="sentences-title">Say it the way you’d say it to a friend.</h2>
-    </div>
-    <ul class="sentences" aria-label="Sentences and the widgets they made">
-      <li class="sentence">
-        <p class="said">“glasses of water, goal of 8”</p>
-        <div class="w w-tinted" style="--a:#0A84FF;--p:54%"><div class="w-fill"></div><div class="w-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5S5.5 9.6 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 9.6 12 2.5 12 2.5z"/></svg>Water</div><span class="w-plus" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span><div class="w-body w-on-fill"><b>5</b><span>of 8</span></div></div>
-      </li>
-      <li class="sentence">
-        <p class="said">“bitcoin price”</p>
-        <div class="w w-graphite" style="--a:#FF9F0A"><div class="w-head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><text x="12" y="16.8" text-anchor="middle" font-size="13.5" font-weight="800" fill="#232326">₿</text></svg>Bitcoin</div><div class="w-body"><b class="w-long">$98,420</b></div><div class="w-cap">updated just now</div></div>
-      </li>
-      <li class="sentence">
-        <p class="said">“days until payday”</p>
-        <div class="w w-tinted" style="--a:#30D158;--p:42%"><div class="w-head"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><text x="12" y="16.8" text-anchor="middle" font-size="13.5" font-weight="800" fill="#e3f7e8">$</text></svg>Payday</div><div class="w-body"><b>18</b><span>days</span></div><div class="w-bar"><i></i></div></div>
-      </li>
-      <li class="sentence">
-        <p class="said">“days since I last called Mum”</p>
-        <div class="w w-tinted" style="--a:#FF375F"><div class="w-head"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21S3.5 15.6 3.5 9.4A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 8.5 2.8C20.5 15.6 12 21 12 21z"/></svg>Mum</div><div class="w-body"><b>9</b><span>days</span></div><div class="w-cap">since we talked</div></div>
-      </li>
-    </ul>
-  </section>
-
-  <section class="section wrap how" id="how" aria-labelledby="how-title">
-    <div class="how-main">
-      <p class="eyebrow">How it works</p>
-      <h2 id="how-title">A widget is a small spec, not code.</h2>
-      <p class="body">The model on your iPhone fills in a short form. The app checks it, and one native renderer draws it. So a widget can only do what the form allows.</p>
-      <ol class="steps">
-        <li><span class="num">1</span><div><b>Describe it</b><p>Type what you want to see, in plain words. Or start from a photo of a ticket.</p></div></li>
-        <li><span class="num">2</span><div><b>Check it</b><p>Ask for a change and see the new one next to the old. Nothing changes until you keep it.</p></div></li>
-        <li><span class="num">3</span><div><b>Put it on your screens</b><p>Add it to your Home Screen or Lock Screen, like any other widget.</p></div></li>
-      </ol>
-    </div>
-    <div class="how-side">
-      <div class="spec" aria-label="An example widget spec">
-        <p class="eyebrow">Widget spec</p>
-        <dl>
-          <div><dt>kind</dt><dd>countdown</dd></div>
-          <div><dt>title</dt><dd>Lisbon</dd></div>
-          <div><dt>date</dt><dd>2026-12-05</dd></div>
-          <div><dt>symbol</dt><dd>airplane</dd></div>
-          <div><dt>accent</dt><dd>blue</dd></div>
-          <div><dt>website</dt><dd>none</dd></div>
-        </dl>
-      </div>
-      <ul class="chips" aria-label="Models it can use">
-        <li>Apple on-device</li>
-        <li>Qwen3 · MLX</li>
-        <li>Runs offline</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section privacy" id="privacy" aria-labelledby="privacy-title">
-    <div class="privacy-panel">
-      <div class="privacy-head">
-        <p class="eyebrow">Privacy</p>
-        <h2 id="privacy-title">On your iPhone.<br><span>Not on a server.</span><br><span>Not in an account.</span></h2>
-        <p class="body">Calendar, Reminders and Health are read on the device, only after iOS asks you, and never sent anywhere.</p>
-        <a class="link" href="privacy.html">Read the privacy policy <span aria-hidden="true">→</span></a>
-      </div>
-      <ul class="promises">
-        <li>No accounts, no analytics, no ads</li>
-        <li>SmallWorks has no server of its own</li>
-        <li>A widget reaches one website, only after you tap Allow</li>
-        <li>Sharing sends the design, never your data</li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section wrap" aria-labelledby="everywhere-title">
-    <p class="eyebrow">Everywhere else</p>
-    <h2 id="everywhere-title">Out of the app, too.</h2>
-    <div class="features">
-      <article class="feature">
-        <div class="art">
-          <div class="lock" aria-hidden="true"><span class="lock-date">Thursday, 12 November</span><span class="lock-time">9:41</span><span class="lock-acc"><span>Lisbon<b>23 days</b></span><span>Water<b>5 of 8</b></span></span></div>
-        </div>
-        <h3>Lock Screen</h3>
-        <p>The same widgets, drawn for the space under the clock.</p>
-      </article>
-      <article class="feature">
-        <div class="art">
-          <div class="island" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg><span>Lisbon</span><b>23d 6h</b></div>
-        </div>
-        <h3>Live countdowns</h3>
-        <p>Follow a countdown as a Live Activity in the Dynamic Island.</p>
-      </article>
-      <article class="feature">
-        <div class="art">
-          <div class="controls" aria-hidden="true">
-            <span class="control on"><svg viewBox="0 0 24 24"><path d="M12 2.5S5.5 9.6 5.5 14.5a6.5 6.5 0 0 0 13 0C18.5 9.6 12 2.5 12 2.5z"/></svg></span>
-            <span class="control"><svg viewBox="0 0 24 24"><path d="M4 8h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 9.5h1.5a2.5 2.5 0 0 1 0 5H17v-1.8h1.3a.7.7 0 0 0 0-1.4H17zM3 19.8h15v1.7H3z"/></svg></span>
-            <span class="control"><svg viewBox="0 0 24 24" class="stroke"><path d="M12 5v14M5 12h14"/></svg></span>
-          </div>
-        </div>
-        <h3>One press to log</h3>
-        <p>Add a glass from Control Center, or ask Siri and Shortcuts.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="section wrap" id="open" aria-labelledby="open-title">
-    <div class="open">
-      <div class="open-main">
-        <div class="app-row">
-          <img src="assets/icon-180.png" alt="" width="52" height="52">
-          <div><b>SmallWorks</b><span>Widgets you describe · Free</span></div>
-        </div>
-        <h2 id="open-title">One link opens the app.</h2>
-        <p class="body">Links from a Home Screen widget, a Shortcut or a shared widget open SmallWorks right where you need it.</p>
-        <!-- When the app is live, replace this span with:
-             <a class="btn btn-primary" href="https://apps.apple.com/app/idYOUR_ID">Get SmallWorks on the App Store</a> -->
-        <span class="btn btn-primary btn-soon" aria-disabled="true">Coming soon to the App Store</span>
-        <p class="fine">For iPhone and iPad · iOS 26 or later</p>
-      </div>
-      <ul class="links" aria-label="Links that open SmallWorks">
-        <li><a href="tinyfactory://widget/lisbon-countdown">tinyfactory://widget/lisbon-countdown</a><button class="copy" type="button" data-copy="tinyfactory://widget/lisbon-countdown" aria-label="Copy the widget link"></button></li>
-        <li><a href="tinyfactory://bot/water">tinyfactory://bot/water</a><button class="copy" type="button" data-copy="tinyfactory://bot/water" aria-label="Copy the bot link"></button></li>
-        <li><a href="tinyfactory://master">tinyfactory://master</a><button class="copy" type="button" data-copy="tinyfactory://master" aria-label="Copy the app link"></button></li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section wrap contact" id="contact" aria-labelledby="contact-title">
-    <div class="contact-head">
-      <p class="eyebrow">Contact</p>
-      <h2 id="contact-title" class="display">Made by<br>Ganesh Shenoy.</h2>
-      <p class="body">Questions, bugs, or an idea for a widget? Write to me. I read every email and reply myself.</p>
-    </div>
-    <div class="contact-side">
-      <div class="email-card">
-        <p class="eyebrow">Email</p>
-        <div class="email-row">
-          <a class="email" href="mailto:ganeshshenoys@gmail.com">ganeshshenoys@gmail.com</a>
-          <button class="copy" type="button" data-copy="ganeshshenoys@gmail.com" aria-label="Copy the email address"></button>
-        </div>
-        <a class="btn btn-primary btn-block" href="mailto:ganeshshenoys@gmail.com?subject=SmallWorks">Email Ganesh<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
-      </div>
-      <p class="include-title">For a quick fix, include</p>
-      <ul class="chips">
-        <li>iPhone model</li>
-        <li>iOS version</li>
-        <li>What happened</li>
-        <li>A screenshot</li>
-      </ul>
-    </div>
-  </section>
-</main>
-
-<footer class="footer wrap">
-  <div class="footer-row">
-    <a class="brand" href="./"><img src="assets/icon-64.png" alt="" width="28" height="28">SmallWorks</a>
-    <nav aria-label="Footer">
-      <a href="privacy.html">Privacy</a>
-      <a href="support.html">Support</a>
-      <a href="#contact">Contact</a>
-    </nav>
+<main><div class=hero><article><h1>Widgets for the way<em>you spend your day.</em></h1><p>Tell a bot what you want to track. It builds an iPhone widget you can check at a glance.</p><a class=pill href="#examples">Meet the bots ↓</a></article><canvas id=wave aria-hidden=true></canvas></div>
+<div id="examples"><div class="scene"><div id="anchor"></div><div id="display" aria-live="polite"></div><div id="choices"><button>Water</button><button>Steps</button><button>Countdown</button></div></div></div>
+<section id=how>
+  <h2>How it works</h2>
+  <div>
+    <aside><small>01</small><div><h3>Give a bot a job</h3><p>Choose a bot and tell it what you’d like to track. You decide which apps it can access, like Health for your steps or Calendar for your next meeting.</p></div></aside>
+    <aside><small>02</small><div><h3>Make a widget together</h3><p>Ask for a new widget or link one you already have. Try “Show the whole week” or “Make the bars blue.” Then pin it to your Home or Lock Screen.</p></div></aside>
+    <aside><small>03</small><div><h3>Set a routine</h3><p>Ask Cloud for a water break every two hours. Choose when reminders start and stop, and pause them whenever you like.</p></div></aside>
   </div>
-  <p class="fine">© 2026 Ganesh Shenoy. This site sets no cookies and loads nothing from anyone else. Apple, iPhone, iPad and App Store are trademarks of Apple Inc.</p>
-</footer>
+</section>
 
-<script src="site.js" defer></script>
-<script type="module" src="assets/hero/hero.js"></script>
+<section id=privacy><h2>Made on your iPhone</h2><p>Your prompts are processed on your device. You choose which data your bots can access and which live sources can refresh.</p><a id="open" class=pill href="tinyfactory://master">Open SmallWorks ↗</a><small>iOS 26 or later</small></section></main>
+<div id="traveller" aria-hidden="true"><div id="avatar"></div></div>
+<footer id="contact">
+  <a href="./"><strong>SmallWorks</strong></a>
+  <nav aria-label="Footer">
+    <a href="support.html">Support</a>
+    <a href="privacy.html">Privacy</a>
+    <a href="mailto:ganeshshenoys@gmail.com">Email Ganesh</a>
+  </nav>
+</footer>
+<script src="assets/wave.js"></script>
+<script src="assets/bots.js"></script>
 </body>
 </html>

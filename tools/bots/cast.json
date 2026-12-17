@@ -1,0 +1,17 @@
+[
+  {
+    "id": "cloud",
+    "name": "Cloud",
+    "color": "#14b3a5"
+  },
+  {
+    "id": "sprout",
+    "name": "Sprout",
+    "color": "#1fbf68"
+  },
+  {
+    "id": "star",
+    "name": "Star",
+    "color": "#ff6a1a"
+  }
+]

@@ -1,0 +1,45 @@
+.doc {
+  max-width: 788px;
+  width: 86%;
+  margin: 0 auto;
+  padding: clamp(145px, 16vw, 208px) 0 120px;
+  text-align: left;
+  font-size: clamp(16px, 1.35vw, 18px);
+  line-height: 1.55;
+}
+.doc .intro {
+  text-align: center;
+  margin-bottom: clamp(65px, 8vw, 110px);
+}
+.doc em {display: inline}
+.doc h1 {font-size: clamp(39px, 5.2vw, 70px)}
+.doc h2 {
+  font: 500 clamp(23px, 2vw, 28px)/1.2 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  letter-spacing: -.035em;
+  margin: 2em 0 .75em;
+}
+.doc p, .doc ul {
+  font-size: inherit;
+  margin: 1em 0;
+  max-width: none;
+  line-height: inherit;
+  color: #606369;
+  text-wrap: pretty;
+}
+.doc .intro p {max-width: 450px; margin: 24px auto; text-wrap: balance}
+.doc a:not(.pill) {color: #202124; text-decoration: underline; text-underline-offset: 4px}
+.doc ul {padding-left: 1.2em}
+.doc li + li {margin-top: .8em}
+.doc b {color: #37383a; font-weight: 500}
+.doc details {border-top: 1px solid #e9e9eb}
+.doc details:last-of-type {border-bottom: 1px solid #e9e9eb}
+.doc summary {cursor: pointer; list-style: none; display: flex; gap: 20px; justify-content: space-between; align-items: center; padding: 24px 0; font-weight: 500}
+.doc summary::-webkit-details-marker {display: none}
+.doc summary::after {content: "+"; font-size: 24px; font-weight: 400; line-height: 1; color: #68696e}
+.doc details[open] summary::after {content: "−"}
+.doc details p {margin: -4px 0 26px; max-width: 680px}
+[aria-current=page] {color: #696a70; text-decoration: underline; text-underline-offset: 6px}
+@media(max-width: 480px) {
+  .doc {width: 88%; padding-bottom: 80px}
+  .doc .pill {padding-inline: 15px; font-size: 14px}
+}
