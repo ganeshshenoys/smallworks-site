@@ -5,6 +5,9 @@
   "assets": {
     "directory": "."
   },
-  // Temporary *.workers.dev address for checking the site before its real address moves here
-  "workers_dev": true
+  // Cloudflare creates the DNS record and certificate for this address on deploy
+  "routes": [{ "pattern": "smallworks.designedbyganesh.com", "custom_domain": true }],
+  "workers_dev": false,
+  // Lets Cloudflare build a preview of each pull request
+  "previews": {}
 }
