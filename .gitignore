@@ -3,3 +3,4 @@
 stage/node_modules
 
 tools/bots/node_modules/
+.wrangler/

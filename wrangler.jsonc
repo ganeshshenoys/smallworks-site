@@ -1,0 +1,10 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "smallworks-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "."
+  },
+  // Temporary *.workers.dev address for checking the site before its real address moves here
+  "workers_dev": true
+}
