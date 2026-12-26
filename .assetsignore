@@ -1,8 +1,6 @@
 .git
 .gitignore
-.vercelignore
 .wrangler
 stage
 tools
-vercel.json
 wrangler.jsonc
